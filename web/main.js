@@ -1,5 +1,5 @@
 import { demoTracks } from './core/demo.js';
-import { synchronize } from './core/analysis.js';
+import { synchronize,synchronizeLegacy } from './core/analysis.js';
 import { attachSources } from './ui/sources.js';
 import { plot } from './ui/plot.js';
 import { showMetrics } from './ui/metrics.js';
@@ -18,10 +18,16 @@ function render() {
 function invalidate(text) { result=null; player.clear(); render(); message(text); }
 attachSources(sources,(id,track)=>{ tracks[id]=track; invalidate('录音已读入，请测量锚点。'); },error=>message(error.message));
 for(const input of inputs) input.oninput=()=>invalidate('锚点已编辑，请重新测量。');
+document.querySelectorAll('input[name="delivery"]').forEach(radio=>
+  radio.addEventListener('change',()=>invalidate('交付方式已切换，请重新测量。')));
 el('demo').onclick=()=>{ tracks=demoTracks(); sources.forEach(input=>{ input.value=''; }); resetSettings(inputs); invalidate('已恢复内置录音。'); };
 el('analyze').onclick=()=>{
   player.clear(); result=null;
-  try { result=synchronize(tracks.reference,tracks.recording,readSettings(inputs)); message('对齐完成。'); }
+  try {
+    const settings=readSettings(inputs);
+    result=(settings.delivery==='legacy'?synchronizeLegacy:synchronize)(tracks.reference,tracks.recording,settings);
+    message('对齐完成。');
+  }
   catch(error) { message(error.message); }
   render();
 };
