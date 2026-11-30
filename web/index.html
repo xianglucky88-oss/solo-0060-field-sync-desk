@@ -7,12 +7,12 @@
             <link rel="stylesheet" href="./style.css">
           </head>
           <body style="--accent:#79dfc2">
-            <header><h1>外景双机对轨台</h1><p>用两处声音锚点估计录音偏移和时钟漂移，试听对齐后的备机轨并导出 WAV。</p></header>
+            <header><h1>外景双机对轨台</h1><p>在主机轨指定至少四处拍板锚点，自动裁决全场一致的起点偏移与时钟漂移，试听并导出对齐后的备机 WAV。</p></header>
             <main>
-              <section class="stage" aria-label="预览"><figure><figcaption>主机 / 备机波形</figcaption><canvas id="wave" width="840" height="375" aria-label="波形和锚点"></canvas></figure><audio id="player" controls></audio><dl id="metrics"></dl></section>
+              <section class="stage" aria-label="预览"><figure><figcaption>主机 / 备机波形</figcaption><canvas id="wave" width="840" height="375" aria-label="波形和锚点"></canvas></figure><audio id="player" controls></audio><dl id="metrics"></dl><ol id="anchor-report"></ol></section>
               <section class="controls" aria-label="工作区"><fieldset><legend>录音</legend><label>主机 WAV <input id="reference" type="file" accept=".wav,audio/wav"></label><label>备机 WAV <input id="recording" type="file" accept=".wav,audio/wav"></label><button id="demo">恢复示例</button></fieldset>
-<fieldset><legend>主机锚点</legend><label>前段（秒） <input id="first" type="number" min="0" step=".01" value="1.35"></label><label>后段（秒） <input id="last" type="number" min="0" step=".01" value="5.75"></label><label>偏移搜索范围（秒） <input id="radius" type="number" min=".02" max="1" step=".01" value=".24"></label><button class="primary" id="analyze">测量并对齐</button></fieldset>
-<button id="listen">试听对齐备机</button><button id="export">下载对齐 WAV</button></section>
+<fieldset><legend>主机锚点（秒，至少 4 处）</legend><div id="anchor-list"></div><button id="add-anchor" type="button">+ 添加锚点</button><label>偏移搜索范围（秒） <input id="radius" type="number" min=".02" max="1" step=".01" value=".24"></label><button class="primary" id="analyze">测量并对齐</button></fieldset>
+<button id="listen" disabled>试听对齐备机</button><button id="export" disabled>下载对齐 WAV</button></section>
             </main>
             <footer id="status" role="status" aria-live="polite"></footer>
             <script type="module" src="./main.js"></script>
