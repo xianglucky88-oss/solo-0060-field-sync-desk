@@ -9,10 +9,11 @@
           <body style="--accent:#79dfc2">
             <header><h1>外景双机对轨台</h1><p>用两处声音锚点估计录音偏移和时钟漂移，试听对齐后的备机轨并导出 WAV。</p></header>
             <main>
-              <section class="stage" aria-label="预览"><figure><figcaption>主机 / 备机波形</figcaption><canvas id="wave" width="840" height="375" aria-label="波形和锚点"></canvas></figure><audio id="player" controls></audio><dl id="metrics"></dl></section>
+              <section class="stage" aria-label="预览"><figure><figcaption>主机 / 备机波形</figcaption><canvas id="wave" width="840" height="375" aria-label="波形和锚点"></canvas></figure><audio id="player" controls></audio><figure><figcaption>对外试听（自主机零点，与主机等长）</figcaption><audio id="external-player" controls></audio></figure><dl id="metrics"></dl></section>
               <section class="controls" aria-label="工作区"><fieldset><legend>录音</legend><label>主机 WAV <input id="reference" type="file" accept=".wav,audio/wav"></label><label>备机 WAV <input id="recording" type="file" accept=".wav,audio/wav"></label><button id="demo">恢复示例</button></fieldset>
 <fieldset><legend>主机锚点</legend><label>前段（秒） <input id="first" type="number" min="0" step=".01" value="1.35"></label><label>后段（秒） <input id="last" type="number" min="0" step=".01" value="5.75"></label><label>偏移搜索范围（秒） <input id="radius" type="number" min=".02" max="1" step=".01" value=".24"></label><button class="primary" id="analyze">测量并对齐</button></fieldset>
-<button id="listen">试听对齐备机</button><button id="export">下载对齐 WAV</button></section>
+<button id="listen">试听对齐备机</button><button id="export">下载对齐 WAV</button>
+<fieldset><legend>对外发布</legend><p>未圈定许可区间时，对外试听与下载全部静音。</p><label>主机许可起点（秒） <input id="permit-start" type="number" min="0" step=".01" value="1"></label><label>主机许可终点（秒） <input id="permit-end" type="number" min="0" step=".01" value="4"></label><button id="permit-add">圈定许可区间</button><ol id="permit-list"></ol><label>备机禁发起点（秒） <input id="ban-start" type="number" min="0" step=".01" value="2.05"></label><label>备机禁发终点（秒） <input id="ban-end" type="number" min="0" step=".01" value="2.5"></label><button id="ban-add">标记禁发段</button><ol id="ban-list"></ol><button id="external-export">下载对外 WAV</button></fieldset></section>
             </main>
             <footer id="status" role="status" aria-live="polite"></footer>
             <script type="module" src="./main.js"></script>
