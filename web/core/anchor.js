@@ -1,5 +1,11 @@
 import { averageBlocks } from './downsample.js';
 import { bestDelay } from './search.js';
+
+/**
+ * Whole-array matcher, kept for in-memory tracks and as the reference behavior. The strided
+ * copy gives a whole-sample candidate; the full-rate copies refine it by two strides either
+ * side. `measureStreams` searches the same window and range on read-on-demand slices.
+ */
 export function createMatcher(a,b,rate) {
   const stride=Math.max(4,Math.round(rate/2400));
   const smallA=averageBlocks(a,stride), smallB=averageBlocks(b,stride);

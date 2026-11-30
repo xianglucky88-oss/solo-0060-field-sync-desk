@@ -1,4 +1,5 @@
 import { readTag } from './ascii.js';
+
 export function riffChunks(buffer) {
   const view=new DataView(buffer);
   if(view.byteLength<12 || readTag(view,0)!=='RIFF' || readTag(view,8)!=='WAVE') throw new Error('需要有效的 RIFF WAV。');

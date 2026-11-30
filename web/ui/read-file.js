@@ -1,5 +1,9 @@
-import { decodeWav } from '../core/decode.js';
+import { openWav } from '../core/source.js';
+
+/**
+ * Opens a WAV by descriptor. The payload stays on the user's disk and is paged in slice by
+ * slice during measurement and export; the page never holds the file itself.
+ */
 export async function readTrack(file) {
-  if(file.size>48_000_000) throw new Error('WAV 文件较大，请先裁出连续的对齐片段。');
-  return decodeWav(await file.arrayBuffer());
+  return openWav(file);
 }

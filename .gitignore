@@ -29,3 +29,6 @@ venv/
 !.envrc.example
 !.envrc.sample
 !.envrc.template
+
+# Generated local media fixtures
+testdata/

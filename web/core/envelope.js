@@ -6,3 +6,4 @@ export function waveform(samples,columns,frames=samples.length) {
     return [low,high];
   });
 }
+
