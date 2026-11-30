@@ -21,6 +21,7 @@ button:hover:not(:disabled), button[aria-pressed=true] { border-color: var(--acc
 button:disabled { opacity: .42; cursor: default; }
 button.primary { color: #12191d; background: var(--accent); border-color: var(--accent); font-weight: 700; }
 button.primary:hover:not(:disabled) { color: #12191d; filter: brightness(1.12); }
+.actions { display: flex; flex-wrap: wrap; gap: .25rem; margin-top: .5rem; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 dl { display: grid; grid-template-columns: 1fr auto; row-gap: .22rem; margin: .65rem 0; }
 dd { margin: 0; font-variant-numeric: tabular-nums; }
