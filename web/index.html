@@ -7,12 +7,16 @@
             <link rel="stylesheet" href="./style.css">
           </head>
           <body style="--accent:#79dfc2">
-            <header><h1>外景双机对轨台</h1><p>用两处声音锚点估计录音偏移和时钟漂移，试听对齐后的备机轨并导出 WAV。</p></header>
+            <header><h1>外景双机对轨台</h1><p>用两处声音锚点估计录音偏移和时钟漂移，试听对齐后的备机轨并导出 WAV；对齐后还可在检查区间内切听主机、备机与两机差异。</p></header>
             <main>
               <section class="stage" aria-label="预览"><figure><figcaption>主机 / 备机波形</figcaption><canvas id="wave" width="840" height="375" aria-label="波形和锚点"></canvas></figure><audio id="player" controls></audio><dl id="metrics"></dl></section>
               <section class="controls" aria-label="工作区"><fieldset><legend>录音</legend><label>主机 WAV <input id="reference" type="file" accept=".wav,audio/wav"></label><label>备机 WAV <input id="recording" type="file" accept=".wav,audio/wav"></label><button id="demo">恢复示例</button></fieldset>
 <fieldset><legend>主机锚点</legend><label>前段（秒） <input id="first" type="number" min="0" step=".01" value="1.35"></label><label>后段（秒） <input id="last" type="number" min="0" step=".01" value="5.75"></label><label>偏移搜索范围（秒） <input id="radius" type="number" min=".02" max="1" step=".01" value=".24"></label><button class="primary" id="analyze">测量并对齐</button></fieldset>
-<button id="listen">试听对齐备机</button><button id="export">下载对齐 WAV</button></section>
+<button id="listen">试听对齐备机</button><button id="export">下载对齐 WAV</button>
+<fieldset id="monitor-panel" disabled><legend>对比试听</legend><div role="group" aria-label="听法"><button type="button" data-mode="reference" aria-pressed="true">主机原声</button><button type="button" data-mode="aligned" aria-pressed="false">备机对齐</button><button type="button" data-mode="difference" aria-pressed="false">两机差异</button><button type="button" id="monitor-toggle">播放</button></div>
+<label>圈选目标 <select id="mark-target"><option value="region">检查区间</option><option value="calibration">校准段</option></select></label>
+<dl><dt>检查区间</dt><dd id="region-label">—</dd><dt>校准段</dt><dd id="calibration-label">未圈选</dd><dt>补偿增益</dt><dd id="gain-label">—</dd><dt>当前位置</dt><dd id="position-label">—</dd><dt>位置状态</dt><dd id="position-state">—</dd></dl>
+<p>在波形上拖拽圈选目标，单击设置当前位置。</p><p id="difference-hint"></p></fieldset></section>
             </main>
             <footer id="status" role="status" aria-live="polite"></footer>
             <script type="module" src="./main.js"></script>
