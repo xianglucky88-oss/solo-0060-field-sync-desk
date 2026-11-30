@@ -1,20 +1,79 @@
 <!doctype html>
-        <html lang="zh-CN">
-          <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>外景双机对轨台</title>
-            <link rel="stylesheet" href="./style.css">
-          </head>
-          <body style="--accent:#79dfc2">
-            <header><h1>外景双机对轨台</h1><p>用两处声音锚点估计录音偏移和时钟漂移，试听对齐后的备机轨并导出 WAV。</p></header>
-            <main>
-              <section class="stage" aria-label="预览"><figure><figcaption>主机 / 备机波形</figcaption><canvas id="wave" width="840" height="375" aria-label="波形和锚点"></canvas></figure><audio id="player" controls></audio><dl id="metrics"></dl></section>
-              <section class="controls" aria-label="工作区"><fieldset><legend>录音</legend><label>主机 WAV <input id="reference" type="file" accept=".wav,audio/wav"></label><label>备机 WAV <input id="recording" type="file" accept=".wav,audio/wav"></label><button id="demo">恢复示例</button></fieldset>
-<fieldset><legend>主机锚点</legend><label>前段（秒） <input id="first" type="number" min="0" step=".01" value="1.35"></label><label>后段（秒） <input id="last" type="number" min="0" step=".01" value="5.75"></label><label>偏移搜索范围（秒） <input id="radius" type="number" min=".02" max="1" step=".01" value=".24"></label><button class="primary" id="analyze">测量并对齐</button></fieldset>
-<button id="listen">试听对齐备机</button><button id="export">下载对齐 WAV</button></section>
-            </main>
-            <footer id="status" role="status" aria-live="polite"></footer>
-            <script type="module" src="./main.js"></script>
-          </body>
-        </html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>外景双机对轨台</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body style="--accent:#79dfc2">
+    <header>
+      <h1>外景双机对轨台</h1>
+      <p>先用两处声音锚点把备机对齐到主机并照旧从主机零点出件；再用无声画面核对声音：标出首尾拍板校准画面与主机，按帧试听，最后导出画面零点的备机 WAV。</p>
+    </header>
+    <main class="wide">
+      <section class="stage" aria-label="画面">
+        <figure>
+          <figcaption>画面（静音，变帧率 VP8 WebM）</figcaption>
+          <canvas id="picture" width="640" height="360" aria-label="画面"></canvas>
+          <canvas id="timeline" width="640" height="42" aria-label="时间标尺"></canvas>
+        </figure>
+        <div class="transport">
+          <button id="play" aria-pressed="false">播放</button>
+          <button id="seekFirst">首拍板</button>
+          <button id="seekLast">尾拍板</button>
+          <span id="position" class="readout">0.000 s</span>
+          <span id="mode" class="readout">待机</span>
+        </div>
+        <output id="frameReadout" class="frame-readout">未载入画面</output>
+        <ol id="frameLog" aria-label="呈现记录"></ol>
+      </section>
+      <section class="controls" aria-label="工作区">
+        <fieldset>
+          <legend>对轨（原有用法）</legend>
+          <label>主机 WAV <input id="reference" type="file" accept=".wav,audio/wav"></label>
+          <label>备机 WAV <input id="recording" type="file" accept=".wav,audio/wav"></label>
+          <div class="row">
+            <label class="inline">前锚点 <input id="first" type="number" min="0" step=".01" value="1.35"></label>
+            <label class="inline">后锚点 <input id="last" type="number" min="0" step=".01" value="5.75"></label>
+            <label class="inline">搜索范围 <input id="radius" type="number" min=".02" max="1" step=".01" value=".24"></label>
+          </div>
+          <div class="row">
+            <button class="primary" id="analyze">测量并对齐</button>
+            <button id="listen">试听对齐备机</button>
+            <button id="export">下载对齐 WAV（主机零点）</button>
+          </div>
+          <p class="hint">对齐结果同时作为下方画声核对的备机声轨。</p>
+        </fieldset>
+        <fieldset>
+          <legend>画声核对</legend>
+          <label>画面 WebM <input id="pictureFile" type="file" accept=".webm,video/webm"></label>
+          <label>或直接载入已对齐的备机 WAV <input id="alignedFile" type="file" accept=".wav,audio/wav"></label>
+          <button id="loadSample">载入校样素材</button>
+          <p class="hint" id="clapHint"></p>
+          <div class="row">
+            <button id="markPicture">标记当前画面拍板</button>
+            <button id="markHost">标记主机当前时刻</button>
+          </div>
+          <div class="row">
+            <button id="hostPlay">主机声试听</button>
+            <button id="hostPause">暂停主机声</button>
+            <button id="clearMarks">清空标记</button>
+          </div>
+          <label class="inline wide">主机听音位置 <input id="hostSeek" type="range" min="0" max="10" step="0.01" value="0"></label>
+          <span id="hostReadout" class="readout">0.000 s</span>
+          <ol id="markList" class="marks"></ol>
+          <button class="primary" id="calibrate">用两对拍板校准</button>
+        </fieldset>
+        <fieldset>
+          <legend>出件</legend>
+          <button id="exportPicture">画面零点备机 WAV（48 kHz PCM16）</button>
+          <p class="hint">长度按末帧结束时刻取整到最近的音频帧；超出备机覆盖处写零，其后的有效声不前移。</p>
+        </fieldset>
+        <dl id="metrics"></dl>
+      </section>
+    </main>
+    <footer id="status" role="status" aria-live="polite"></footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
