@@ -1,20 +1,42 @@
 <!doctype html>
-        <html lang="zh-CN">
-          <head>
-            <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1">
-            <title>外景双机对轨台</title>
-            <link rel="stylesheet" href="./style.css">
-          </head>
-          <body style="--accent:#79dfc2">
-            <header><h1>外景双机对轨台</h1><p>用两处声音锚点估计录音偏移和时钟漂移，试听对齐后的备机轨并导出 WAV。</p></header>
-            <main>
-              <section class="stage" aria-label="预览"><figure><figcaption>主机 / 备机波形</figcaption><canvas id="wave" width="840" height="375" aria-label="波形和锚点"></canvas></figure><audio id="player" controls></audio><dl id="metrics"></dl></section>
-              <section class="controls" aria-label="工作区"><fieldset><legend>录音</legend><label>主机 WAV <input id="reference" type="file" accept=".wav,audio/wav"></label><label>备机 WAV <input id="recording" type="file" accept=".wav,audio/wav"></label><button id="demo">恢复示例</button></fieldset>
-<fieldset><legend>主机锚点</legend><label>前段（秒） <input id="first" type="number" min="0" step=".01" value="1.35"></label><label>后段（秒） <input id="last" type="number" min="0" step=".01" value="5.75"></label><label>偏移搜索范围（秒） <input id="radius" type="number" min=".02" max="1" step=".01" value=".24"></label><button class="primary" id="analyze">测量并对齐</button></fieldset>
-<button id="listen">试听对齐备机</button><button id="export">下载对齐 WAV</button></section>
-            </main>
-            <footer id="status" role="status" aria-live="polite"></footer>
-            <script type="module" src="./main.js"></script>
-          </body>
-        </html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>外景双机对轨台</title>
+    <link rel="stylesheet" href="./style.css">
+  </head>
+  <body style="--accent:#79dfc2">
+    <header><h1>外景双机对轨台</h1><p>按录制日、首样点日内帧数和采样率辨识同场主机/备机，交付以主机零点对齐的备机广播 WAV；普通 WAV 仍可手选一对对轨。</p></header>
+    <main>
+      <section class="stage" aria-label="预览">
+        <figure><figcaption id="stage-title">主机 / 备机波形</figcaption><canvas id="wave" width="840" height="375" aria-label="波形和锚点"></canvas></figure>
+        <audio id="player" controls></audio>
+        <dl id="metrics"></dl>
+      </section>
+      <section class="controls" aria-label="工作区">
+        <fieldset><legend>批量同期声</legend>
+          <label>导入广播 WAV / BWF（可多选） <input id="batch" type="file" multiple accept=".wav,.bwf,audio/wav"></label>
+          <button id="plan" class="primary">辨识同场</button><button id="clear">清空素材</button>
+          <output id="plan-summary" aria-live="polite"></output>
+        </fieldset>
+        <fieldset><legend>普通 WAV 手动对轨</legend>
+          <label>主机 WAV <input id="reference" type="file" accept=".wav,audio/wav"></label>
+          <label>备机 WAV <input id="recording" type="file" accept=".wav,audio/wav"></label>
+          <button id="demo">恢复示例</button>
+        </fieldset>
+        <fieldset><legend>主机锚点</legend>
+          <label>前段（秒） <input id="first" type="number" min="0" step=".01" value="1.35"></label>
+          <label>后段（秒） <input id="last" type="number" min="0" step=".01" value="5.75"></label>
+          <label>偏移搜索范围（秒） <input id="radius" type="number" min=".02" max="1" step=".01" value=".24"></label>
+          <button class="primary" id="analyze">测量并对齐</button>
+        </fieldset>
+        <button id="listen">试听对齐备机</button><button id="export">下载手动对齐 WAV</button>
+      </section>
+      <section class="library" aria-label="素材"><h2>素材</h2><div id="entries"></div></section>
+      <section class="results" aria-label="场次"><h2>场次安排</h2><div id="results"></div></section>
+    </main>
+    <footer id="status" role="status" aria-live="polite"></footer>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
