@@ -6,7 +6,7 @@ function signal(time) {
 }
 export function demoTracks() {
   const rate=16000, duration=7;
-  const reference={rate,samples:Float32Array.from({length:rate*duration},(_,index)=>signal(index/rate))};
-  const recording={rate,samples:Float32Array.from({length:rate*duration},(_,index)=>.8*signal((index/rate-.104)/1.0017)+.007*Math.sin(index*.337))};
+  const reference={rate,channels:[Float32Array.from({length:rate*duration},(_,index)=>signal(index/rate))]};
+  const recording={rate,channels:[Float32Array.from({length:rate*duration},(_,index)=>.8*signal((index/rate-.104)/1.0017)+.007*Math.sin(index*.337))]};
   return { reference,recording };
 }

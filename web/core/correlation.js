@@ -5,5 +5,5 @@ export function correlation(reference,recording,a,b,count) {
     x+=left; y+=right; xx+=left*left; yy+=right*right; xy+=left*right;
   }
   const denominator=Math.sqrt(Math.max(0,xx-x*x/count)*Math.max(0,yy-y*y/count));
-  return denominator>1e-10 ? (xy-x*y/count)/denominator : -1;
+  return denominator>1e-10 ? (xy-x*y/count)/denominator : NaN;
 }

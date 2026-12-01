@@ -1,10 +1,15 @@
 import { interpolate } from './interpolate.js';
 export function alignSamples(track,frames,{ offset,drift }) {
-  let padded=0;
-  const samples=Float32Array.from({length:frames},(_,index)=>{
-    const position=index*(1+drift)+offset*track.rate;
-    if(position<0 || position>track.samples.length-1) padded++;
-    return interpolate(track.samples,position);
+  const shift=offset*track.rate, stretch=1+drift;
+  const channels=track.channels.map(samples=>{
+    let padded=0;
+    const aligned=new Float32Array(frames);
+    for(let index=0;index<frames;index++) {
+      const position=index*stretch+shift;
+      if(position<0 || position>samples.length-1) padded++;
+      aligned[index]=interpolate(samples,position);
+    }
+    return { aligned,padded };
   });
-  return { rate:track.rate,samples,padded };
+  return { rate:track.rate,channels:channels.map(part=>part.aligned),padded:channels[0].padded };
 }
