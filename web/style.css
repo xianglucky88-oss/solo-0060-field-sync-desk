@@ -12,6 +12,17 @@ figcaption, legend { color: var(--accent); font-weight: 650; margin-bottom: .35r
 canvas { display: block; width: 100%; height: auto; background: #111820; border-radius: .45rem; }
 fieldset { border: 1px solid #384857; border-radius: .5rem; margin: 0 0 1rem; padding: .65rem .8rem; min-width: 0; }
 label { display: block; font-size: .9rem; margin: .37rem 0; }
+label.enable { display: flex; align-items: center; gap: .45rem; }
+label.enable input { width: auto; }
+.verification { margin-top: .6rem; font-size: .92rem; }
+.verification table { width: 100%; border-collapse: collapse; margin-top: .4rem; }
+.verification th, .verification td { border: 1px solid #384857; padding: .3rem .45rem; text-align: right; font-variant-numeric: tabular-nums; }
+.verification th:first-child, .verification td:first-child { text-align: left; }
+.verification .pass { color: var(--accent); }
+.verification .fail { color: #ff8b8b; font-weight: 700; }
+.badge { display: inline-block; padding: .12rem .5rem; border-radius: 999px; border: 1px solid #536777; }
+.badge.ok { color: var(--accent); border-color: var(--accent); }
+.badge.lost { color: #ff8b8b; border-color: #ff8b8b; }
 input, select, button { font: inherit; accent-color: var(--accent); color: inherit; }
 input[type=file], input[type=range] { display: block; width: 100%; }
 input[type=number] { width: 6rem; }
